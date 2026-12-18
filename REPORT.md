@@ -12,6 +12,7 @@
 | **Section** | CSEAIML-C |
 | **Enrollment Number** | 202401100400203 |
 | **Forked Repository** | https://github.com/UtkarshPandey04/Utkarsh_Pandey_203_SSED-ESE-Set-B |
+| **Pull Request URL** | https://github.com/atindeRR/SSED-ESE-Set-B/pull/83 |
 | **Branch** | `feat/food-ordering-k8s-monitoring` |
 | **Date** | December 18, 2026 |
 
@@ -306,6 +307,7 @@ All manifests are organized under `k8s/`:
 | 4-panel Grafana dashboard & `grafana-dashboard.json` export | Completed & Verified |
 | Grafana alert rule (`> 1s` p95 for `2m`) & Firing demo | Completed & Verified |
 | `README.md`, `REPORT.md`, `REPORT.pdf`, and `screenshots/` | Completed & Verified |
+| GitHub Pull Request ([#83](https://github.com/atindeRR/SSED-ESE-Set-B/pull/83)) | Submitted & Conflict-Free |
 
 ---
 
