@@ -1,0 +1,75 @@
+{
+  "id": 1,
+  "uid": "food-ordering-p95-latency",
+  "orgID": 1,
+  "folderUID": "food-ordering-alerts",
+  "ruleGroup": "latency-alerts",
+  "title": "High 95th Percentile HTTP Latency (> 1s for 2m)",
+  "condition": "C",
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "prometheus",
+      "model": {
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "prometheus",
+      "model": {
+        "expr": "sum(rate(http_server_requests_seconds_count[5m]))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "B"
+      }
+    },
+    {
+      "refId": "C",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "__expr__",
+      "model": {
+        "expression": "$A > 1 && $B > 0.05",
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "C",
+        "type": "math"
+      }
+    }
+  ],
+  "updated": "2026-12-18T09:18:31Z",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "2m",
+  "annotations": {
+    "description": "Food Ordering Spring Boot backend p95 latency > 1s with active traffic.",
+    "summary": "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes"
+  },
+  "labels": {
+    "namespace": "food-ordering",
+    "service": "food-ordering-backend",
+    "severity": "critical"
+  },
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+}
